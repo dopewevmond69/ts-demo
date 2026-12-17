@@ -2,7 +2,7 @@
 import { execSync } from "child_process";
 
 export function diskUsageKb(path: string): number {
-  const out = execSync(`du -sk ${path}`).toString();
+  const out = execSync("du", ["-sk", path]).toString();
   return parseInt(out.split(/\s+/)[0], 10);
 }
 
