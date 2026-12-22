@@ -1,0 +1,18 @@
+# Same as most client setups: a pipeline for each merge request, and one for
+# pushes to branches that have no open merge request (main included).
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+vitest:
+  image: node:22-slim
+  script:
+    - npm ci
+    - npx vitest run --reporter=default --reporter=junit --outputFile.junit=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
